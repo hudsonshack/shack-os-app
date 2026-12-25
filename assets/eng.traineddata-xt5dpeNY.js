@@ -1,0 +1,1 @@
+var e=`/assets/eng.traineddata-CYZ2qwst.gz`;export{e as default};
