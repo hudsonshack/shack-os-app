@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Back to Shack OS</title>
+<!-- Where the iPhone app's visitors land after paying, or saying yes to another app, in Safari. One tap takes them back.
+     Nothing is loaded from anywhere, and what comes after the # never leaves the phone. -->
+<style>
+:root{color-scheme:light dark;--bg:#F7F8FA;--card:#fff;--text:#111827;--soft:#5B6472;--line:#E5E7EB;--btn:#1E293B;--on:#fff;--mark:#2B6CB0;--low:#86B5EA}
+@media (prefers-color-scheme:dark){:root{--bg:#0F141B;--card:#18202B;--text:#F1F5F9;--soft:#A3AEBD;--line:#2A3442;--btn:#F1F5F9;--on:#111827;--mark:#fff;--low:#A9CBF5}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--text);font:17px/1.5 -apple-system,system-ui,sans-serif}
+main{width:100%;max-width:380px;padding:32px 24px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px}
+svg{width:60px;height:60px;fill:var(--mark)}
+.low{fill:var(--low)}
+h1{margin:16px 0 6px;font-size:24px;line-height:1.25;letter-spacing:-.02em}
+p{margin:0 0 22px;color:var(--soft)}
+a{display:block;padding:14px 18px;border-radius:14px;font-weight:600;text-decoration:none;color:var(--text)}
+a.go{background:var(--btn);color:var(--on)}
+a+a{margin-top:6px;font-size:16px;font-weight:500;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 48 48" aria-hidden="true"><path class="low" d="M24 18.5H30A13 13 0 0 1 30 44.5H8.5A3.5 3.5 0 0 1 5 41V37A3.5 3.5 0 0 1 8.5 33.5H30A2 2 0 0 0 30 29.5H24Z"/><path d="M39.5 3.5H18A13 13 0 0 0 18 29.5H28.5A5.5 5.5 0 0 0 28.5 18.5H18A2 2 0 0 1 18 14.5H39.5A3.5 3.5 0 0 0 43 11V7A3.5 3.5 0 0 0 39.5 3.5Z"/></svg>
+<h1>You can go back now</h1>
+<p>Carry on in the app where you left off.</p>
+<a class="go" id="app" href="shackosbiz://open">Back to Shack OS</a>
+<a id="web" href="./">Stay on the website</a>
+</main>
+<script>
+// Only the plain characters our own links are made of are passed along. A sign-in answer from Microsoft can be long, with a * in it.
+var h=/^#[\w\/.%=&*-]{1,8000}$/.test(location.hash)?location.hash:"";
+document.getElementById("app").href="shackosbiz://open"+h;
+document.getElementById("web").href="./"+(/^#connections\/back\//.test(h)?"#connections":h);
+</script>
+</body>
+</html>

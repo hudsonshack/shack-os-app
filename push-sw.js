@@ -1,9 +1,11 @@
 // Shows phone notifications sent by Shack OS, and opens the right page when one is tapped.
+// ICONS: the public app sets its own folder first (push-biz.js).
+const ICONS = self.registration.scope + (self.APP_ICONS || "icons/");
 self.addEventListener("push", event => {
   let msg = { title: "Shack OS", body: "" };
   try { msg = { ...msg, ...event.data.json() }; } catch { if (event.data) msg.body = event.data.text(); }
   event.waitUntil(self.registration.showNotification(msg.title, {
-    body: msg.body, tag: msg.tag, icon: self.registration.scope + "icons/icon-192.png", badge: self.registration.scope + "icons/icon-192.png", data: { url: msg.url || "/#today" },
+    body: msg.body, tag: msg.tag, icon: ICONS + "ribbon-192.png", badge: ICONS + "ribbon-badge.png", data: { url: msg.url || "/#today" },
   }));
 });
 self.addEventListener("notificationclick", event => {
